@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>OCR - Extractor de Texto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Painel Esquerdo: Formulário -->
+    <div class="painel-esquerdo">
+        <h2><i class="fas fa-search"></i> Extractor OCR</h2>
+        <form action="/ocr" method="POST" enctype="multipart/form-data">
+            <label>Seleciona a imagem:</label>
+            <input type="file" name="imagem" accept="image/*">
+            <label>Idioma:</label>
+            <select name="lingua">
+                <option value="por">Português</option>
+                <option value="eng">Inglês</option>
+            </select>
+            <button type="submit">Extrair Texto</button>
+        </form>
+    </div>
+
+    <!-- Painel Central: Texto Extraído -->
+    <div class="painel-central">
+        <h2><i class="fas fa-file-alt"></i> Texto Extraído</h2>
+        {% if texto %}
+            <div class="texto-extraido">{{ texto }}</div>
+            <a class="btn-download" href="/download/{{ ficheiro }}"><i class="fas fa-download"></i> Baixar Documento</a>
+        {% else %}
+            <div class="texto-extraido">O texto extraído aparecerá aqui...</div>
+        {% endif %}
+    </div>
+
+    <!-- Painel Direito: Histórico -->
+    <div class="painel-direito">
+        <h2><i class="fas fa-history"></i> Histórico</h2>
+        {% if historico %}
+            {% for item in historico %}
+                <div class="historico-item">
+                    <a href="/download/{{ item.ficheiro }}"><i class="fas fa-download"></i> Baixar</a><br>
+                    <span>{{ item.data }}</span>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Nenhum OCR feito ainda!</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>
