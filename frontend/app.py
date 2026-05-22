@@ -4,7 +4,8 @@ from PIL import Image
 import os
 from datetime import datetime
 
-app = Flask(__name__)
+import os
+app = Flask(__name__, template_folder=os.path.join(os.path.dirname(__file__), 'Templates'), static_folder=os.path.join(os.path.dirname(__file__), 'static'))
 
 pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
 
