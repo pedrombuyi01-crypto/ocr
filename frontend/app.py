@@ -3,11 +3,13 @@ import pytesseract
 from PIL import Image
 import os
 from datetime import datetime
+import shutil
 
-import os
 app = Flask(__name__, template_folder=os.path.join(os.path.dirname(__file__), 'Templates'), static_folder=os.path.join(os.path.dirname(__file__), 'static'))
 
-pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+tesseract_path = shutil.which('tesseract')
+if tesseract_path:
+    pytesseract.pytesseract.tesseract_cmd = tesseract_path
 
 if not os.path.exists("Upload"):
     os.makedirs("Upload")
